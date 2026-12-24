@@ -1,92 +1,594 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Automation Journal | Harshini</title>
+  <meta name="description" content="Harshini's three-day learning journey exploring Artificial Intelligence, Agentic AI, RAG, n8n automation, APIs, MCP and local AI models.">
+  <title>AI & Automation Journal | Harshini</title>
+
   <style>
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
     body {
       margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f8fafc;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f5f7fb;
       color: #1e293b;
-      line-height: 1.7;
+      line-height: 1.75;
     }
+
     header {
-      background: white;
-      padding: 22px 8%;
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 20px 8%;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav {
+      max-width: 1100px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    header h2 {
+      margin: 0;
+      color: #2563eb;
+      font-size: 21px;
+    }
+
+    nav a {
+      margin-left: 18px;
+      color: #475569;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 55px auto;
+      padding: 0 22px;
+    }
+
+    a {
+      color: #2563eb;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .hero {
+      padding: 45px 38px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      margin-bottom: 35px;
+    }
+
+    .eyebrow {
+      color: #2563eb;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: 40px;
+      line-height: 1.2;
+      margin: 12px 0;
+      color: #0f172a;
+    }
+
+    .hero p {
+      color: #64748b;
+      max-width: 750px;
+    }
+
+    .links {
+      margin-top: 22px;
+      font-weight: 600;
+    }
+
+    .day {
+      margin: 38px 0;
+    }
+
+    .day-heading {
+      margin-bottom: 18px;
+    }
+
+    .day-heading h2 {
+      margin: 4px 0;
+      color: #0f172a;
+      font-size: 27px;
+    }
+
+    .day-heading p {
+      color: #64748b;
+      margin: 0;
+    }
+
+    .card {
+      background: #ffffff;
+      padding: 27px;
+      margin: 17px 0;
+      border: 1px solid #e2e8f0;
+      border-radius: 13px;
+    }
+
+    .card h3 {
+      margin-top: 0;
+      color: #1e293b;
+      font-size: 20px;
+    }
+
+    .card h4 {
+      color: #334155;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      color: #475569;
+      margin: 8px 0;
+    }
+
+    .card ul,
+    .card ol {
+      padding-left: 23px;
+      color: #475569;
+    }
+
+    .card li {
+      margin: 7px 0;
+    }
+
+    .concepts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 15px;
+    }
+
+    .concepts span {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #dbeafe;
+      border-radius: 20px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .note {
+      background: #f8fafc;
+      border-left: 4px solid #3b82f6;
+      padding: 13px 17px;
+      margin-top: 17px;
+      color: #475569;
+      border-radius: 4px;
+    }
+
+    .subtask {
+      padding: 17px 0;
       border-bottom: 1px solid #e2e8f0;
     }
-    header h2 { margin: 0; color: #2563eb; }
-    main { max-width: 950px; margin: 55px auto; padding: 0 20px; }
-    .intro { margin-bottom: 35px; }
-    .intro h1 { font-size: 38px; margin-bottom: 8px; }
-    .card {
-      background: white;
-      padding: 25px;
-      margin: 18px 0;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
+
+    .subtask:last-child {
+      border-bottom: none;
     }
-    .tag { color: #2563eb; font-size: 13px; font-weight: bold; }
-    a { color: #2563eb; text-decoration: none; }
-    footer { text-align: center; padding: 30px; color: #64748b; }
+
+    .subtask h4 {
+      margin-top: 0;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 20px;
+      color: #64748b;
+      border-top: 1px solid #e2e8f0;
+      background: #ffffff;
+      font-size: 14px;
+    }
+
+    @media (max-width: 650px) {
+      header {
+        padding: 17px 5%;
+      }
+
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      nav a {
+        margin-left: 0;
+      }
+
+      main {
+        margin: 30px auto;
+      }
+
+      .hero {
+        padding: 28px 22px;
+      }
+
+      h1 {
+        font-size: 30px;
+      }
+
+      .card {
+        padding: 21px;
+      }
+    }
   </style>
 </head>
+
 <body>
-  <header>
-    <h2>Automation Journal</h2>
-  </header>
 
-  <main>
-    <section class="intro">
-      <p class="tag">MY N8N LEARNING JOURNEY</p>
-      <h1>Building Automation, One Workflow at a Time.</h1>
+<header>
+  <div class="nav">
+    <h2>AI & Automation Journal</h2>
+    <nav>
+      <a href="#day1">Day 1</a>
+      <a href="#day2">Day 2</a>
+      <a href="#day3">Day 3</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <p class="eyebrow">Learning Journey · Artificial Intelligence · Automation</p>
+
+    <h1>Exploring AI, Agentic Systems & Workflow Automation</h1>
+
+    <p>
+      Hi, I'm Harshini, an Artificial Intelligence and Data Science student.
+      This journal documents my three-day technical learning journey,
+      covering modern AI concepts, intelligent automation, practical
+      implementations and hands-on experimentation with AI tools.
+    </p>
+
+    <p>
+      Through conceptual sessions, collaborative projects and individual
+      tasks, I explored how AI technologies can be connected with automation
+      platforms to build useful solutions.
+    </p>
+
+    <div class="links">
+      <a href="https://harshini392.github.io/">My Portfolio</a>
+      &nbsp; | &nbsp;
+      <a href="https://github.com/harshini392">My GitHub</a>
+    </div>
+  </section>
+
+
+  <!-- DAY 1 -->
+
+  <section class="day" id="day1">
+
+    <div class="day-heading">
+      <p class="eyebrow">Day 01 · Foundations</p>
+      <h2>Understanding Artificial Intelligence</h2>
+      <p>Exploring modern AI concepts, architectures and computer vision.</p>
+    </div>
+
+    <article class="card">
+      <h3>1. AI Agent vs Agentic AI</h3>
       <p>
-        Hi, I'm Harshini, an AI & Data Science student.
-        This blog documents my n8n automation projects,
-        implementation steps, technologies, challenges and learnings.
+        I learned the difference between an AI agent and agentic AI.
+        An AI agent performs tasks based on instructions and available
+        capabilities, while agentic AI focuses on systems that can
+        plan, make decisions and carry out multi-step tasks toward a goal.
+      </p>
+    </article>
+
+    <article class="card">
+      <h3>2. RAG vs Agentic RAG</h3>
+      <p>
+        I explored Retrieval-Augmented Generation (RAG), which retrieves
+        relevant information from a knowledge source and uses it to
+        generate more context-aware answers.
       </p>
       <p>
-        <a href="https://harshini392.github.io/">My Portfolio</a> |
-        <a href="https://github.com/harshini392">My GitHub</a>
+        I also learned about Agentic RAG, where AI agents can coordinate
+        retrieval activities, decide what information is needed and
+        perform additional steps to answer a query.
       </p>
-    </section>
+    </article>
 
-    <section class="card">
-      <p class="tag">WORKFLOW 01</p>
-      <h2>Intelligent College Helpdesk</h2>
-      <p>An automated college complaint management system that
-      collects student complaints, processes ticket information,
-      generates AI-assisted responses and records submissions.</p>
-      <p><b>Technologies:</b> n8n, Google Gemini, Google Sheets, Email</p>
-      <p><b>Status:</b> Documentation in progress</p>
-    </section>
+    <article class="card">
+      <h3>3. Understanding Transformers</h3>
+      <p>
+        I was introduced to the Transformer architecture and its role
+        in modern language models. I learned about attention mechanisms
+        and how Transformers help models understand relationships
+        between different parts of an input sequence.
+      </p>
+    </article>
 
-    <section class="card">
-      <p class="tag">WORKFLOW 02</p>
-      <h2>AI-Powered Study Assistant</h2>
-      <p>An AI-powered assistant that retrieves information from
-      learning resources, generates answers using Gemini and
-      validates responses against available information.</p>
-      <p><b>Technologies:</b> n8n, Google Gemini, Information Retrieval</p>
-      <p><b>Status:</b> Documentation in progress</p>
-    </section>
+    <article class="card">
+      <h3>4. Evolution of AI Technologies</h3>
+      <p>
+        I explored the relationship between Artificial Intelligence,
+        Machine Learning, Deep Learning and Generative AI.
+      </p>
 
-    <section class="card">
-      <p class="tag">WORKFLOW 03</p>
-      <h2>Email Trigger Automation</h2>
-      <p>An automated email workflow for sending project updates,
-      documentation links and relevant attachments.</p>
-      <p><b>Technologies:</b> n8n, Email Integration</p>
-      <p><b>Status:</b> Planned</p>
-    </section>
-  </main>
+      <ul>
+        <li><b>Artificial Intelligence:</b> The broader field of creating systems that perform tasks requiring intelligence.</li>
+        <li><b>Machine Learning:</b> Enables systems to learn patterns from data.</li>
+        <li><b>Deep Learning:</b> Uses multi-layered neural networks to learn complex patterns.</li>
+        <li><b>Generative AI:</b> Creates new content such as text, images and other outputs.</li>
+      </ul>
+    </article>
 
-  <footer>
-    © 2026 Harshini Ashokkumar | Automation Journal
-  </footer>
+    <article class="card">
+      <h3>5. Computer Vision Concepts</h3>
+      <p>
+        I explored important computer vision tasks and how deep learning
+        models understand objects in images.
+      </p>
+
+      <ul>
+        <li><b>Object Detection:</b> Identifying objects and drawing bounding boxes around them.</li>
+        <li><b>Object Segmentation:</b> Identifying the specific pixels belonging to objects or regions.</li>
+        <li><b>Object Localization:</b> Finding the position of an object within an image.</li>
+        <li><b>Instance Segmentation:</b> Separating individual object instances, even when they belong to the same class.</li>
+      </ul>
+    </article>
+
+    <div class="concepts">
+      <span>AI Agents</span>
+      <span>Agentic AI</span>
+      <span>RAG</span>
+      <span>Agentic RAG</span>
+      <span>Transformers</span>
+      <span>Deep Learning</span>
+      <span>Computer Vision</span>
+    </div>
+
+  </section>
+
+
+  <!-- DAY 2 -->
+
+  <section class="day" id="day2">
+
+    <div class="day-heading">
+      <p class="eyebrow">Day 02 · Integration & Collaboration</p>
+      <h2>APIs, MCP and n8n Workflow Automation</h2>
+      <p>Understanding how applications communicate and building an automation solution as a team.</p>
+    </div>
+
+    <article class="card">
+      <h3>1. Introduction to APIs</h3>
+      <p>
+        I learned how APIs (Application Programming Interfaces) allow
+        different software applications to communicate and exchange data.
+        I explored how APIs help connect services and integrate external
+        functionality into workflows.
+      </p>
+    </article>
+
+    <article class="card">
+      <h3>2. Introduction to MCP</h3>
+      <p>
+        I learned about the Model Context Protocol (MCP), which provides
+        a standardized way for AI applications to connect with external
+        tools, services and data sources.
+      </p>
+    </article>
+
+    <article class="card">
+      <h3>3. Getting Started with n8n</h3>
+      <p>
+        I was introduced to n8n, a workflow automation platform.
+        I learned how workflows are created by connecting nodes,
+        configuring their parameters and passing information between
+        different services.
+      </p>
+    </article>
+
+    <article class="card">
+      <h3>4. Team Project – Intelligent College Helpdesk</h3>
+
+      <p>
+        As a team, we worked on the problem statement
+        <b>Intelligent College Helpdesk</b>. The objective was to explore
+        how automation and AI could support the college complaint
+        management process.
+      </p>
+
+      <h4>Our implementation approach</h4>
+      <ol>
+        <li>Discussed the problem statement and identified the need for an automated college helpdesk.</li>
+        <li>Planned a workflow to collect student complaints and their related information.</li>
+        <li>Explored how ticket information could be processed and organized.</li>
+        <li>Worked on incorporating AI-assisted responses into the workflow.</li>
+        <li>Considered recording complaint submissions using Google Sheets and communicating through email.</li>
+        <li>Collaborated as a team to develop the proposed workflow.</li>
+      </ol>
+
+      <div class="note">
+        This project helped me understand how individual automation
+        components can be combined to address a practical institutional
+        problem.
+      </div>
+    </article>
+
+    <div class="concepts">
+      <span>API</span>
+      <span>MCP</span>
+      <span>n8n</span>
+      <span>Workflow Design</span>
+      <span>Team Collaboration</span>
+    </div>
+
+  </section>
+
+
+  <!-- DAY 3 -->
+
+  <section class="day" id="day3">
+
+    <div class="day-heading">
+      <p class="eyebrow">Day 03 · Hands-on Implementation</p>
+      <h2>Building, Connecting and Experimenting</h2>
+      <p>Individual tasks involving automation, GitHub, retrieval systems and local AI tools.</p>
+    </div>
+
+    <article class="card">
+      <h3>1. Creating an Original Meme</h3>
+      <p>
+        I created an original meme as part of the practical tasks.
+        This helped me explore creative content generation and prepare
+        an image asset to use in the email automation workflow.
+      </p>
+    </article>
+
+    <article class="card">
+      <h3>2. Building an Email Trigger Automation with n8n</h3>
+      <p>
+        I built an email automation workflow using n8n and integrated
+        Gmail with Google Drive to send an email along with a meme
+        attachment.
+      </p>
+
+      <h4>Implementation steps</h4>
+      <ol>
+        <li>Created a new workflow in n8n and added the starting trigger.</li>
+        <li>Prepared the email subject and message content using an edit-fields step.</li>
+        <li>Connected the Gmail account by configuring its credentials and authorizing access.</li>
+        <li>Configured the Gmail Send Message operation with the recipient, CC addresses, subject and message.</li>
+        <li>Uploaded the created meme to Google Drive.</li>
+        <li>Added a Google Drive Download node to retrieve the meme as a file.</li>
+        <li>Connected the downloaded binary data to the Gmail attachment configuration using the binary property name <code>data</code>.</li>
+        <li>Connected the nodes and executed the workflow to test the email and its attachment.</li>
+        <li>Exported the workflow as a JSON file for GitHub submission.</li>
+      </ol>
+
+      <div class="note">
+        This task gave me practical experience in connecting cloud services,
+        configuring credentials, mapping data between nodes and handling
+        binary attachments in an automation workflow.
+      </div>
+    </article>
+
+    <article class="card">
+      <h3>3. Creating and Publishing a GitHub Pages Portfolio</h3>
+      <p>
+        I worked on creating a personal portfolio website and publishing
+        it using GitHub Pages.
+      </p>
+
+      <h4>Implementation steps</h4>
+      <ol>
+        <li>Prepared the portfolio webpage using an HTML file.</li>
+        <li>Created a GitHub repository to store the website files.</li>
+        <li>Uploaded the <code>index.html</code> file to the repository.</li>
+        <li>Configured GitHub Pages to publish the website.</li>
+        <li>Opened the published website and checked the webpage.</li>
+      </ol>
+    </article>
+
+    <article class="card">
+      <h3>4. Exploring RAG Retrieval</h3>
+      <p>
+        I worked on a RAG retrieval task to understand how relevant
+        information can be retrieved from a knowledge source in response
+        to a query.
+      </p>
+      <p>
+        This helped me connect the concepts of retrieval and
+        context-aware AI responses that I had learned on Day 1
+        with a practical activity.
+      </p>
+    </article>
+
+    <article class="card">
+      <h3>5. Retrieving GitHub Repository Information</h3>
+      <p>
+        I explored how GitHub information can be accessed through
+        an MCP-connected tool. I used the connected GitHub tool
+        to ask for the number of repositories in my GitHub account.
+      </p>
+
+      <h4>Steps followed</h4>
+      <ol>
+        <li>Connected to the GitHub MCP service through the available integration.</li>
+        <li>Configured the connection and its authentication.</li>
+        <li>Used the available GitHub tools to retrieve repository information.</li>
+        <li>Asked the assistant to find the repository count.</li>
+      </ol>
+    </article>
+
+    <article class="card">
+      <h3>6. Exploring Ollama and OpenClaw</h3>
+      <p>
+        I installed Ollama and explored OpenClaw as part of learning
+        about local AI environments and tool-based AI interactions.
+      </p>
+
+      <h4>What I explored</h4>
+      <ul>
+        <li>Installing and getting started with Ollama.</li>
+        <li>Understanding how to select and use an AI model through Ollama.</li>
+        <li>Exploring how local models can be used without relying entirely on hosted AI services.</li>
+        <li>Getting introduced to OpenClaw and its role in an AI tool environment.</li>
+        <li>Using an online clipboard to share instructions and text between tools.</li>
+      </ul>
+    </article>
+
+    <div class="concepts">
+      <span>n8n Automation</span>
+      <span>Gmail</span>
+      <span>Google Drive</span>
+      <span>GitHub Pages</span>
+      <span>RAG Retrieval</span>
+      <span>MCP</span>
+      <span>Ollama</span>
+      <span>OpenClaw</span>
+    </div>
+
+  </section>
+
+
+  <section class="card">
+    <h2>Key Learning Outcomes</h2>
+    <p>
+      These three days helped me connect theoretical AI concepts
+      with practical implementations. I explored how AI systems
+      retrieve information, how applications communicate through
+      APIs and MCP, and how automation platforms connect different
+      services to complete tasks.
+    </p>
+    <p>
+      Working on a team-based helpdesk project and individual
+      implementation tasks also gave me experience in workflow
+      design, integration, testing, GitHub and local AI tools.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  © 2026 Harshini Ashokkumar · AI & Automation Learning Journal
+</footer>
+
 </body>
 </html>
+```
